@@ -4,6 +4,8 @@ All user-visible changes to stable skills will be documented in this file.
 
 ## Unreleased
 
+- 接入用户提供的 `agent-team`，作为 Akira 系列项目级可选技能，登记能力目录并更新 `skills/akira` 固定版本；保留每仓固定团队及五份角色参考，补充现有提交门禁、发布前检查和用户开启独立验收会话的边界，不改变基础安装集合。
+
 - `browser-access` 可读长会话默认监听空闲页面变化，合并事件并主动输出变化片段；机器接口显式启用通知，动作回读不重复通知，退出自动移除监听，文档刷新或失去页面身份时停止。
 
 - `browser-access` 后续观察及动作回读仅返回真实节点变化片段，区分新增、更新、删除与顺序变化；截断时不误报删除。

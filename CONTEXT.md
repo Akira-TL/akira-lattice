@@ -28,6 +28,6 @@
 
 ## Current boundary
 
-The common repository contains `akira` (including Guard), `browser-access`, `general-word-document-generation`, `scientific-presentation-authoring`, and `agent-orchestration`. Research/Review, Matt, and Knowledge are independent product repositories with their own Primary Routers.
+通用技能仓包含 `akira`（含 Guard）、`browser-access`、`general-word-document-generation`、`scientific-presentation-authoring`、`agent-orchestration`，以及按项目需要选择的 `agent-team`。Research/Review、Matt 和 Knowledge 是具有独立主路由技能的产品仓库。
 
 Project-local capability expansion is routed by `akira`: install the smallest missing common Skill when possible; install Matt Engineering, Research, Review or Akira Knowledge into the current project's / Vault's `workspace` Target only when sustained work requires that workflow family. These professional product suites are not part of the global user Target.
