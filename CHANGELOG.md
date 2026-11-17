@@ -4,6 +4,8 @@ All user-visible changes to stable skills will be documented in this file.
 
 ## Unreleased
 
+- 核心提示词新增开发约束：代码文件禁止编写注释，设计、接口、使用及维护说明统一写入项目 `docs/`，并随代码变更同步更新。
+
 - 更新 `agent-team` 实例管理：需要增员先询问用户，开启和关闭均须明确确认，具体模型由用户确定；派工、交回和节点结束时检查闲置并提醒关闭，等待决定期间保留实例。同步 `skills/akira` 固定版本。
 
 - 接入用户提供的 `agent-team`，作为 Akira 系列项目级可选技能，登记能力目录并更新 `skills/akira` 固定版本；保留每仓固定团队及五份角色参考，补充现有提交门禁、发布前检查和用户开启独立验收会话的边界，不改变基础安装集合。
