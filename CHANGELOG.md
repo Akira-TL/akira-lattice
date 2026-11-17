@@ -4,6 +4,8 @@ All user-visible changes to stable skills will be documented in this file.
 
 ## Unreleased
 
+- 核心提示词禁止为确认文件变化或一致性而额外进行哈希、校验和及逐字符、逐字节校验；优先通过 Git 查看变化，必要检查限于已版本化或本次拟版本化文件，避免重复执行仍适用的检查。
+
 - 删除 `agent-team` 推送后逐字节核对文件内容的要求，更新 `skills/akira` 固定版本。
 
 - 核心提示词新增开发约束：代码文件禁止编写注释，设计、接口、使用及维护说明统一写入项目 `docs/`，并随代码变更同步更新。
