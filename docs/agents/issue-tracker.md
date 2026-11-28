@@ -32,7 +32,7 @@ GitHub 议题与拉取请求共享编号空间。来源不明的编号必须先�
 
 - **阻塞关系**：优先使用 GitHub 原生议题依赖。当前 CLI 可用 `gh issue edit <被阻塞编号> --repo Akira-TL/akira-lattice --add-blocked-by <前置编号>`；读取时查询 `blockedBy`。缺少 CLI 便利参数时，通过 `gh api` 读取前置议题的数据库 `id`，向 `repos/Akira-TL/akira-lattice/issues/<被阻塞编号>/dependencies/blocked_by` 发送 POST，参数 `issue_id=<前置数据库ID>`；读取使用同一端点的 GET。只有仓库或账号的依赖 API 本身不可用时，才在正文使用 `Blocked by: #<编号>, #<编号>` 作为替代约定。
 - **当前可处理的工作项**：查询相关未关闭工作项，排除存在未解决前置项或有效领取记录（含带 `doing` 标签）的项目，按所属工作流顺序选择。优先用 `blockedBy`，其次使用上述 REST 端点，最后才解析正文替代约定。
-- **领取**：使用 `gh issue edit <编号> --repo Akira-TL/akira-lattice --add-assignee @me --remove-label ready-for-agent --add-label doing`，指派并把阶段标签从 `ready-for-agent` 换成 `doing`。独立 GitHub 身份时指派即可作为领取依据。多个 Agent 共用同一 GitHub 身份时，指派仅用于展示，不能作为互斥锁；没有已加载的可靠协调协议时串行处理。
+- **领取**：使用 `gh issue edit <编号> --repo Akira-TL/akira-lattice --add-assignee @me --remove-label ready-for-agent --add-label doing`，指派并把阶段标签从 `ready-for-agent` 换成 `doing`。独立 GitHub 身份时指派即可作为领取依据。多个 Agent 共用同一 GitHub 身份时，指派本身不构成互斥：只有一个协调者负责派工、每个工作项只派给一个 Agent、Agent 不自行领取时，由协调者在派工时执行上述领取，被派工的 Agent 不再重复领取；否则使用已加载的可靠协调协议，或串行处理。普通工作项不走 `parallel-execution` 的领取协议。
 - **完成实现工作项**：重新读取验收条件，对照已提交实现、验证和复核依据，只勾选确实满足的条件；添加完成依据，移除 `ready-for-agent` 和 `doing` 两个阶段标签，使关闭的议题不留阶段标签，然后关闭。存在未满足条件时保持打开并说明缺口，不顺带关闭父规格或父议题。
 
 ## Wayfinder 规划操作
