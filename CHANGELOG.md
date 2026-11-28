@@ -4,6 +4,8 @@ All user-visible changes to stable skills will be documented in this file.
 
 ## Unreleased
 
+- 更新 `skills/akira` 固定版本：Guard 暂存检查改为一次批量读取 Git 索引，暂存数万个文件时耗时为分钟级；符号链接与子模块不再参与内容检查，shell 语法检查预开 `extglob` 并跳过声明其他解释器的脚本。新增仓库内 `.akira/guard.toml` 配置文件，目录直接文件数改为超过 8 个提醒、超过 15 个失败，支持平铺目录豁免，并区分本次新增与改名搬入的文件；独立工作树的 `.git` 文件不再计入。57 项 Guard 测试通过。
+
 - 核心提示词禁止为确认文件变化或一致性而额外进行哈希、校验和及逐字符、逐字节校验；优先通过 Git 查看变化，必要检查限于已版本化或本次拟版本化文件，避免重复执行仍适用的检查。
 
 - 删除 `agent-team` 推送后逐字节核对文件内容的要求，更新 `skills/akira` 固定版本。
