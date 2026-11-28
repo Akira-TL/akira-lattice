@@ -4,6 +4,8 @@ All user-visible changes to stable skills will be documented in this file.
 
 ## Unreleased
 
+- 更新 `skills/matt` 固定版本：`parallel-execution` 只对带并行元数据的任务生效，多个 Agent 协作普通工作项不使用其领取协议；共用跟踪器账号时，单一协调者派工即构成领取互斥。
+
 - 更新 `skills/matt` 固定版本：`bug` 标签颜色由 `#ea7866` 加深为正红 `#d9303e`，与 `spec` 橙色区分；主仓标签说明同步。
 
 - 更新 `skills/matt` 固定版本：Matt 工作流标签统一为 10 个并规定颜色；wayfinder 只用单个 `wayfinder` 标签、类型写入正文，to-spec 为规范议题打 `spec`，领取工作项时把 `ready-for-agent` 换成 `doing`，建标签时同步已有同名标签颜色并删除不用的 GitHub 默认标签。
