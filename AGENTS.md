@@ -54,7 +54,7 @@ Do not add release tooling, package metadata, CI, marketplace manifests, or a li
 
 ### 工作流角色
 
-`to-tickets`、`triage` 和 `wayfinder` 所需角色映射到同名 GitHub 标签。详见 `docs/agents/triage-labels.md`。
+`to-spec`、`to-tickets`、`implement`、`triage` 和 `wayfinder` 所需角色映射到同名 GitHub 标签，颜色与用法统一按该文件执行。详见 `docs/agents/triage-labels.md`。
 
 ### 领域文档
 

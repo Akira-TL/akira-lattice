@@ -24,20 +24,20 @@
 
 GitHub 议题与拉取请求共享编号空间。来源不明的编号必须先确认对象类型；不能仅凭编号推断它是议题。
 
-技能要求“发布到议题跟踪系统”时创建 GitHub 议题；要求“读取相关工作项”时读取其正文、标签和讨论。
+技能要求“发布到议题跟踪系统”时创建 GitHub 议题，to-spec 发布的规范议题打映射到 `spec` 的标签；要求“读取相关工作项”时读取其正文、标签和讨论。
 
 ## 工作项、依赖与领取
 
 使用原生能力前实际检查 `gh issue create --help`、`gh issue edit --help`，并通过 `gh issue list --repo Akira-TL/akira-lattice --limit 1 --json number,blockedBy` 做只读字段探测。本次配置已验证当前 CLI 支持 `--parent`、`--add-sub-issue`、`--add-blocked-by` 和 `blockedBy`；后续运行环境仍需重新探测，不能只根据版本号推断能力。
 
 - **阻塞关系**：优先使用 GitHub 原生议题依赖。当前 CLI 可用 `gh issue edit <被阻塞编号> --repo Akira-TL/akira-lattice --add-blocked-by <前置编号>`；读取时查询 `blockedBy`。缺少 CLI 便利参数时，通过 `gh api` 读取前置议题的数据库 `id`，向 `repos/Akira-TL/akira-lattice/issues/<被阻塞编号>/dependencies/blocked_by` 发送 POST，参数 `issue_id=<前置数据库ID>`；读取使用同一端点的 GET。只有仓库或账号的依赖 API 本身不可用时，才在正文使用 `Blocked by: #<编号>, #<编号>` 作为替代约定。
-- **当前可处理的工作项**：查询相关未关闭工作项，排除存在未解决前置项或有效领取记录的项目，按所属工作流顺序选择。优先用 `blockedBy`，其次使用上述 REST 端点，最后才解析正文替代约定。
-- **领取**：独立 GitHub 身份可用 `gh issue edit <编号> --repo Akira-TL/akira-lattice --add-assignee @me`。多个 Agent 共用同一 GitHub 身份时，指派仅用于展示，不能作为互斥锁；没有已加载的可靠协调协议时串行处理。
-- **完成实现工作项**：重新读取验收条件，对照已提交实现、验证和复核依据，只勾选确实满足的条件；添加完成依据，移除映射到 `ready-for-agent` 的标签，然后关闭。存在未满足条件时保持打开并说明缺口，不顺带关闭父规格或父议题。
+- **当前可处理的工作项**：查询相关未关闭工作项，排除存在未解决前置项或有效领取记录（含带 `doing` 标签）的项目，按所属工作流顺序选择。优先用 `blockedBy`，其次使用上述 REST 端点，最后才解析正文替代约定。
+- **领取**：使用 `gh issue edit <编号> --repo Akira-TL/akira-lattice --add-assignee @me --remove-label ready-for-agent --add-label doing`，指派并把阶段标签从 `ready-for-agent` 换成 `doing`。独立 GitHub 身份时指派即可作为领取依据。多个 Agent 共用同一 GitHub 身份时，指派仅用于展示，不能作为互斥锁；没有已加载的可靠协调协议时串行处理。
+- **完成实现工作项**：重新读取验收条件，对照已提交实现、验证和复核依据，只勾选确实满足的条件；添加完成依据，移除 `ready-for-agent` 和 `doing` 两个阶段标签，使关闭的议题不留阶段标签，然后关闭。存在未满足条件时保持打开并说明缺口，不顺带关闭父规格或父议题。
 
 ## Wayfinder 规划操作
 
-规划地图使用映射到 `wayfinder:map` 的标签；子决策议题使用 `wayfinder:research`、`wayfinder:prototype`、`wayfinder:grilling` 或 `wayfinder:task` 对应标签。
+规划地图和子决策议题都只打映射到 `wayfinder` 的标签；地图是没有父议题的那一张，子决策议题的类型（`research`、`prototype`、`grilling` 或 `task`）写在正文顶部的 `Type:` 行。
 
 - **地图**：创建单一权威议题，正文包含目的地、工作约定、已决事项索引、尚未明确的问题与范围之外的事项。已决事项只保存一句概述及其决策议题链接；详细结论只保存在对应决策议题的解决讨论中。未关闭子议题通过查询取得，不在地图正文重复维护清单。
 - **子决策议题**：先创建议题，再关联父地图。当前 CLI 支持 `gh issue edit <子编号> --repo Akira-TL/akira-lattice --parent <地图编号>`。缺少 CLI 参数时，向 `repos/Akira-TL/akira-lattice/issues/<地图编号>/sub_issues` 发送 POST，参数 `sub_issue_id=<子议题数据库ID>`。只有子议题 API 本身不可用时，才在地图任务列表链接子议题，并在子议题正文顶部写 `Part of #<地图编号>`。
