@@ -4,6 +4,8 @@ All user-visible changes to stable skills will be documented in this file.
 
 ## Unreleased
 
+- 更新 `skills/matt` 固定版本：Matt 工作流标签统一为 10 个并规定颜色；wayfinder 只用单个 `wayfinder` 标签、类型写入正文，to-spec 为规范议题打 `spec`，领取工作项时把 `ready-for-agent` 换成 `doing`，建标签时同步已有同名标签颜色并删除不用的 GitHub 默认标签。
+
 - 更新 `skills/akira` 固定版本：Guard 暂存检查改为一次批量读取 Git 索引，暂存数万个文件时耗时为分钟级；符号链接与子模块不再参与内容检查，shell 语法检查预开 `extglob` 并跳过声明其他解释器的脚本。新增仓库内 `.akira/guard.toml` 配置文件，目录直接文件数改为超过 8 个提醒、超过 15 个失败，支持平铺目录豁免，并区分本次新增与改名搬入的文件；独立工作树的 `.git` 文件不再计入。57 项 Guard 测试通过。
 
 - 核心提示词禁止为确认文件变化或一致性而额外进行哈希、校验和及逐字符、逐字节校验；优先通过 Git 查看变化，必要检查限于已版本化或本次拟版本化文件，避免重复执行仍适用的检查。
