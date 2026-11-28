@@ -1,6 +1,6 @@
 # 工作流角色与标签映射
 
-本文件将已安装的 `to-spec`、`to-tickets`、`implement`、`triage` 和 `wayfinder` 使用的工作流角色映射到主仓 GitHub 标签。角色与标签同名，颜色取原神、崩坏：星穹铁道的元素色（色值由玩家从游戏中取得，非官方公布）。
+本文件将已安装的 `to-spec`、`to-tickets`、`implement`、`triage` 和 `wayfinder` 使用的工作流角色映射到主仓 GitHub 标签。角色与标签同名，颜色除 `bug` 外取原神、崩坏：星穹铁道的元素色（色值由玩家从游戏中取得，非官方公布）；`bug` 用正红，避免与 `spec` 的橙色混淆。
 
 | 工作流角色 | GitHub 标签 | 颜色 | 元素 | 使用技能 | 什么时候打 |
 | --- | --- | --- | --- | --- | --- |
@@ -11,7 +11,7 @@
 | `needs-triage` | `needs-triage` | `#9c96f4` | 星铁·量子 | triage | 刚记下，还没评估 |
 | `needs-info` | `needs-info` | `#88dbdc` | 原神·冰 | triage | 等别人补充信息 |
 | `ready-for-human` | `ready-for-human` | `#eb77ea` | 星铁·雷 | triage | 要人来决定或动手 |
-| `bug` | `bug` | `#ea7866` | 星铁·火 | triage | 缺陷 |
+| `bug` | `bug` | `#d9303e` | 正红 | triage | 缺陷 |
 | `enhancement` | `enhancement` | `#b5dd47` | 原神·草 | triage | 新功能或改进 |
 | `wontfix` | `wontfix` | `#bebebe` | 星铁·物理 | triage | 决定不做，或者是重复的 |
 
